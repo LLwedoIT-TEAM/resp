@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resp.standard.invalid/schemas/0.1.0-draft/dispute-case.schema.json",
+  "title": ".resp Dispute Case",
+  "description": "A challenge, investigation, resolution, notification, and repair record for a disputed .resp record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "disputed_record_id",
+    "status",
+    "opened_at",
+    "opened_by",
+    "reason",
+    "review",
+    "notifications",
+    "repair_actions"
+  ],
+  "properties": {
+    "case_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "disputed_record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "disputed",
+        "investigating",
+        "corrected",
+        "superseded",
+        "rejected",
+        "closed"
+      ]
+    },
+    "opened_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "opened_by": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4000
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewer_ref",
+        "started_at",
+        "evidence_refs",
+        "finding"
+      ],
+      "properties": {
+        "reviewer_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "started_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "completed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "uniqueItems": true
+        },
+        "finding": {
+          "type": "string",
+          "enum": [
+            "unresolved",
+            "supported",
+            "partially_supported",
+            "unsupported",
+            "superseded"
+          ]
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resolved_record_id",
+        "resolved_at",
+        "summary"
+      ],
+      "properties": {
+        "resolved_record_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "resolved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        }
+      }
+    },
+    "notifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "recipient_ref",
+          "reason",
+          "status"
+        ],
+        "properties": {
+          "recipient_ref": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "dispute_opened",
+              "finding",
+              "correction",
+              "supersession",
+              "repair"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "sent",
+              "acknowledged",
+              "not_possible"
+            ]
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "repair_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action_id",
+          "action",
+          "status"
+        ],
+        "properties": {
+          "action_id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "action": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "planned",
+              "in_progress",
+              "completed",
+              "not_possible",
+              "declined"
+            ]
+          },
+          "outcome_ref": {
+            "type": "string",
+            "maxLength": 512
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "corrected",
+              "superseded",
+              "closed"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "resolution"
+        ]
+      }
+    }
+  ]
+}

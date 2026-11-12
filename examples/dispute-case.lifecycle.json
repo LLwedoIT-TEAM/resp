@@ -1,0 +1,71 @@
+{
+  "case_id": "dispute:claim:accounting:001",
+  "disputed_record_id": "claim:accounting:2026-11-12:001",
+  "opened_at": "2026-11-12T09:20:00Z",
+  "opened_by": "reviewer:cadence",
+  "reason": "The source record omitted a material evidence limitation.",
+  "transitions": [
+    {
+      "from": null,
+      "to": "disputed",
+      "at": "2026-11-12T09:20:00Z"
+    },
+    {
+      "from": "disputed",
+      "to": "investigating",
+      "at": "2026-11-12T09:30:00Z"
+    },
+    {
+      "from": "investigating",
+      "to": "corrected",
+      "at": "2026-11-12T10:00:00Z",
+      "resolved_record_id": "claim:accounting:2026-11-12:002"
+    },
+    {
+      "from": "corrected",
+      "to": "superseded",
+      "at": "2026-11-12T10:05:00Z",
+      "resolved_record_id": "claim:accounting:2026-11-12:002"
+    },
+    {
+      "from": "superseded",
+      "to": "closed",
+      "at": "2026-11-12T10:30:00Z"
+    }
+  ],
+  "final_record": {
+    "status": "closed",
+    "review": {
+      "reviewer_ref": "reviewer:cadence",
+      "started_at": "2026-11-12T09:30:00Z",
+      "completed_at": "2026-11-12T10:00:00Z",
+      "evidence_refs": [
+        "evidence:accounting-source",
+        "evidence:missing-limitation"
+      ],
+      "finding": "partially_supported",
+      "notes": "The assertion was directionally supported but materially incomplete."
+    },
+    "resolution": {
+      "resolved_record_id": "claim:accounting:2026-11-12:002",
+      "resolved_at": "2026-11-12T10:00:00Z",
+      "summary": "Corrected record includes the missing evidence limitation."
+    },
+    "notifications": [
+      {
+        "recipient_ref": "cadence-prep-steward",
+        "reason": "correction",
+        "status": "acknowledged",
+        "sent_at": "2026-11-12T10:10:00Z"
+      }
+    ],
+    "repair_actions": [
+      {
+        "action_id": "repair:review-packet",
+        "action": "Reopen the preparation packet for review.",
+        "status": "completed",
+        "outcome_ref": "outcome:packet-review:001"
+      }
+    ]
+  }
+}

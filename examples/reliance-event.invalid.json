@@ -1,0 +1,15 @@
+{
+  "event_id": "reliance:critical:invalid",
+  "record_id": "claim:unknown",
+  "relying_party": "unknown-consumer",
+  "purpose": "Use a record.",
+  "use": "action",
+  "impact": "critical",
+  "occurred_at": "2026-11-12T09:10:00Z",
+  "scope": "Unbounded.",
+  "reversibility": "unknown",
+  "notification_policy": {
+    "on_correction": "none",
+    "on_dispute": "none"
+  }
+}

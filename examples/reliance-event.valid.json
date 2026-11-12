@@ -1,0 +1,17 @@
+{
+  "event_id": "reliance:decision:2026-11-12:001",
+  "record_id": "claim:accounting:2026-11-12:001",
+  "relying_party": "cadence-prep-steward",
+  "purpose": "Use the assertion in a bounded governance preparation packet.",
+  "use": "decision",
+  "impact": "moderate",
+  "occurred_at": "2026-11-12T09:10:00Z",
+  "scope": "RESP-002 schema review only.",
+  "reversibility": "reversible",
+  "notification_policy": {
+    "on_correction": "review",
+    "on_dispute": "review",
+    "recipient_ref": "cadence-prep-steward"
+  },
+  "notes": "No production action or authorization was based on this reliance."
+}

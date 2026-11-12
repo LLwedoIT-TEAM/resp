@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resp.standard.invalid/schemas/0.1.0-draft/reliance-event.schema.json",
+  "title": ".resp Reliance Event",
+  "description": "A record of a downstream decision, action, or expectation that used a .resp record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "event_id",
+    "record_id",
+    "relying_party",
+    "purpose",
+    "use",
+    "impact",
+    "occurred_at",
+    "scope",
+    "reversibility",
+    "notification_policy"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "relying_party": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 512
+    },
+    "purpose": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "use": {
+      "type": "string",
+      "enum": [
+        "read",
+        "decision",
+        "action",
+        "commitment",
+        "notification",
+        "model_input"
+      ]
+    },
+    "impact": {
+      "type": "string",
+      "enum": [
+        "none",
+        "low",
+        "moderate",
+        "high",
+        "critical"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+    },
+    "reversibility": {
+      "type": "string",
+      "enum": [
+        "reversible",
+        "partially_reversible",
+        "irreversible",
+        "unknown"
+      ]
+    },
+    "notification_policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "on_correction",
+        "on_dispute"
+      ],
+      "properties": {
+        "on_correction": {
+          "type": "string",
+          "enum": [
+            "notify",
+            "review",
+            "none",
+            "unknown"
+          ]
+        },
+        "on_dispute": {
+          "type": "string",
+          "enum": [
+            "notify",
+            "review",
+            "none",
+            "unknown"
+          ]
+        },
+        "recipient_ref": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "outcome_ref": {
+      "type": "string",
+      "maxLength": 512
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "impact": {
+            "enum": [
+              "high",
+              "critical"
+            ]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "notification_policy": {
+            "properties": {
+              "on_correction": {
+                "enum": [
+                  "notify",
+                  "review"
+                ]
+              },
+              "on_dispute": {
+                "enum": [
+                  "notify",
+                  "review"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
