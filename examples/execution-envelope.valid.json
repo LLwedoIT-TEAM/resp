@@ -1,0 +1,78 @@
+{
+  "spec_version": "0.1.0-draft",
+  "envelope_id": "exec:subscription-tier:001",
+  "trace_id": "trace:subscription-tier:001",
+  "request": {
+    "intent": "Apply the approved subscription tier configuration.",
+    "subject_ref": "github://acme/billing/pull/42",
+    "purpose": "Deploy the explicitly approved billing change.",
+    "input_ref": "resp://decision/subscription-tier-1"
+  },
+  "business_authorization": {
+    "decision_ref": "cadence://decision/subscription-tier-1",
+    "authorized_by": "person:founder",
+    "scope": "acme/billing subscription tier configuration only",
+    "issued_at": "2026-11-12T08:00:00Z",
+    "expires_at": "2026-11-13T08:00:00Z",
+    "status": "granted"
+  },
+  "agent_certification": {
+    "certificate_ref": "agent-cert://zeroclaw/agent-1",
+    "certificate_version": "1.2.0",
+    "realm": "production",
+    "capabilities": [
+      "github.pull_request.merge"
+    ],
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2026-12-01T00:00:00Z",
+    "revocation_ref": "agent-cert://revocations/2026-11-12"
+  },
+  "scope": {
+    "target_refs": [
+      "github://acme/billing/pull/42"
+    ],
+    "tools": [
+      "github.pull_request.merge"
+    ],
+    "data_domains": [
+      "acme/billing"
+    ],
+    "max_runtime_seconds": 300,
+    "max_cost_units": 10
+  },
+  "validity": {
+    "issued_at": "2026-11-12T08:00:00Z",
+    "expires_at": "2026-11-12T08:05:00Z"
+  },
+  "idempotency": {
+    "key": "idempotency:subscription-tier:001",
+    "replay_policy": "return_prior_receipt"
+  },
+  "rollback": {
+    "strategy": "supervised",
+    "reference": "github://acme/billing/rollback/subscription-tier-1",
+    "compensation_allowed": true
+  },
+  "evidence_requirements": {
+    "required": true,
+    "minimum_refs": 2,
+    "failure_mode": "fail_closed"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "key_ref": "key://pathanchor/execution-authority-1",
+    "signed_fields": [
+      "envelope_id",
+      "trace_id",
+      "request",
+      "business_authorization",
+      "agent_certification",
+      "scope",
+      "validity",
+      "idempotency",
+      "rollback",
+      "evidence_requirements"
+    ],
+    "value": "example-only-ed25519-signature"
+  }
+}

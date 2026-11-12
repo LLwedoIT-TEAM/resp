@@ -1,0 +1,68 @@
+{
+  "spec_version": "0.1.0-draft",
+  "envelope_id": "exec:recommendation-only:001",
+  "trace_id": "trace:recommendation-only:001",
+  "request": {
+    "intent": "Apply a recommended change.",
+    "subject_ref": "github://acme/app/pull/1",
+    "purpose": "Test recommendation boundary."
+  },
+  "business_authorization": {
+    "decision_ref": "cadence://recommendation/1",
+    "authorized_by": "model:synthesis",
+    "scope": "recommendation only",
+    "issued_at": "2026-11-12T08:00:00Z",
+    "expires_at": "2026-11-13T08:00:00Z",
+    "status": "pending"
+  },
+  "agent_certification": {
+    "certificate_ref": "agent-cert://unknown/1",
+    "certificate_version": "1.0.0",
+    "realm": "production",
+    "capabilities": [
+      "github.pull_request.merge"
+    ],
+    "valid_from": "2026-11-01T00:00:00Z",
+    "valid_until": "2026-12-01T00:00:00Z",
+    "revocation_ref": "agent-cert://revocations/unknown"
+  },
+  "scope": {
+    "target_refs": [
+      "github://acme/app/pull/1"
+    ],
+    "tools": [
+      "github.pull_request.merge"
+    ],
+    "data_domains": [
+      "acme/app"
+    ],
+    "max_runtime_seconds": 300,
+    "max_cost_units": 10
+  },
+  "validity": {
+    "issued_at": "2026-11-12T08:00:00Z",
+    "expires_at": "2026-11-12T08:05:00Z"
+  },
+  "idempotency": {
+    "key": "idempotency:recommendation-only:001",
+    "replay_policy": "reject"
+  },
+  "rollback": {
+    "strategy": "none",
+    "reference": "none",
+    "compensation_allowed": false
+  },
+  "evidence_requirements": {
+    "required": true,
+    "minimum_refs": 1,
+    "failure_mode": "allow_with_warning"
+  },
+  "signature": {
+    "algorithm": "ed25519",
+    "key_ref": "key://pathanchor/execution-authority-1",
+    "signed_fields": [
+      "envelope_id"
+    ],
+    "value": "example-only-invalid-signature-scope"
+  }
+}

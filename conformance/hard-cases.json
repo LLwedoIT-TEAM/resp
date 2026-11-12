@@ -54,6 +54,18 @@
       "schema": "../schemas/retention-record.schema.json",
       "fixture": "../examples/retention-record.invalid.json",
       "expected": "invalid"
+    },
+    {
+      "id": "execution-envelope-valid",
+      "schema": "../schemas/execution-envelope.schema.json",
+      "fixture": "../examples/execution-envelope.valid.json",
+      "expected": "valid"
+    },
+    {
+      "id": "execution-envelope-no-authorization",
+      "schema": "../schemas/execution-envelope.schema.json",
+      "fixture": "../examples/execution-envelope.invalid-no-authorization.json",
+      "expected": "invalid"
     }
   ],
   "hard_cases": [
@@ -163,6 +175,14 @@
         "durable_meaning": "decision-summary",
         "receipt_ref": "destruction-receipt:2026-12-02:001",
         "invariant": "Destruction evidence records what was removed and what meaning remains."
+      }
+    },
+    {
+      "id": "execution-recommendation-no-authorization",
+      "expected": "registered",
+      "fixture": {
+        "envelope": "exec:recommendation-only:001",
+        "invariant": "A recommendation or signature cannot substitute for independent business authorization."
       }
     }
   ]

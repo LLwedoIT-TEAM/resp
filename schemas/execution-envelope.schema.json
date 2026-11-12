@@ -1,0 +1,369 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resp.standard.invalid/schemas/0.1.0-draft/execution-envelope.schema.json",
+  "title": ".resp Execution Envelope",
+  "description": "A bounded request for governed execution. It records business authorization separately from certification and policy checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "envelope_id",
+    "trace_id",
+    "request",
+    "business_authorization",
+    "agent_certification",
+    "scope",
+    "validity",
+    "idempotency",
+    "rollback",
+    "evidence_requirements",
+    "signature"
+  ],
+  "properties": {
+    "spec_version": {
+      "const": "0.1.0-draft"
+    },
+    "envelope_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "trace_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{2,127}$"
+    },
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intent",
+        "subject_ref",
+        "purpose"
+      ],
+      "properties": {
+        "intent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "subject_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "purpose": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "input_ref": {
+          "type": "string",
+          "maxLength": 512
+        }
+      }
+    },
+    "business_authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision_ref",
+        "authorized_by",
+        "scope",
+        "issued_at",
+        "expires_at",
+        "status"
+      ],
+      "properties": {
+        "decision_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "authorized_by": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "const": "granted"
+        }
+      },
+      "description": "Only an explicitly granted authorization can form an executable envelope. Pending, revoked, and expired authorizations are rejection or review states outside this envelope."
+    },
+    "agent_certification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "certificate_ref",
+        "certificate_version",
+        "realm",
+        "capabilities",
+        "valid_from",
+        "valid_until",
+        "revocation_ref"
+      ],
+      "properties": {
+        "certificate_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "certificate_version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "realm": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 256
+        },
+        "capabilities": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "valid_until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "revocation_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_refs",
+        "tools",
+        "data_domains",
+        "max_runtime_seconds",
+        "max_cost_units"
+      ],
+      "properties": {
+        "target_refs": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          }
+        },
+        "tools": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "data_domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 256
+          }
+        },
+        "max_runtime_seconds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "max_cost_units": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "validity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "issued_at",
+        "expires_at"
+      ],
+      "properties": {
+        "issued_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "idempotency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "replay_policy"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 256
+        },
+        "replay_policy": {
+          "enum": [
+            "reject",
+            "return_prior_receipt",
+            "review"
+          ]
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "strategy",
+        "reference",
+        "compensation_allowed"
+      ],
+      "properties": {
+        "strategy": {
+          "enum": [
+            "automatic",
+            "supervised",
+            "none",
+            "unknown"
+          ]
+        },
+        "reference": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "compensation_allowed": {
+          "type": "boolean"
+        }
+      }
+    },
+    "evidence_requirements": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required",
+        "minimum_refs",
+        "failure_mode"
+      ],
+      "properties": {
+        "required": {
+          "type": "boolean"
+        },
+        "minimum_refs": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "failure_mode": {
+          "enum": [
+            "fail_closed",
+            "hold_for_review",
+            "allow_with_warning"
+          ]
+        }
+      }
+    },
+    "signature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "algorithm",
+        "key_ref",
+        "signed_fields",
+        "value"
+      ],
+      "properties": {
+        "algorithm": {
+          "enum": [
+            "ed25519",
+            "jws"
+          ]
+        },
+        "key_ref": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 512
+        },
+        "signed_fields": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          }
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "business_authorization": {
+            "properties": {
+              "status": {
+                "const": "granted"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidence_requirements": {
+            "properties": {
+              "failure_mode": {
+                "enum": [
+                  "fail_closed",
+                  "hold_for_review"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

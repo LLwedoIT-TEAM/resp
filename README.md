@@ -58,6 +58,7 @@ into an apparently certain answer.
 - `schemas/` — machine-readable schemas (RESP-002 onward)
 - `conformance/` — fixtures and validation cases (RESP-006 onward)
 - `adapters/` — reference mappings, not authority implementations
+- `docs/execution-envelope.md` — EXEC-001 bounded execution contract
 
 ## Relationship to the portfolio
 
