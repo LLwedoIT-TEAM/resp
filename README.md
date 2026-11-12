@@ -12,9 +12,9 @@ identity provider, audit engine, or product database.
 ## Status
 
 **Version:** `0.1.0-draft`
-**Lifecycle:** proposal
+**Lifecycle:** candidate
 **Owner:** Spec steward
-**Normative status:** not yet a compatibility commitment
+**Normative status:** candidate compatibility only; see `docs/RELEASE-0.1.0-CANDIDATE.md`
 
 The draft is intentionally incomplete. RESP-001 establishes scope and
 governance. Envelope fields, schemas, acquisition profiles, conformance
@@ -59,6 +59,7 @@ into an apparently certain answer.
 - `conformance/` — fixtures and validation cases (RESP-006 onward)
 - `adapters/` — reference mappings, not authority implementations
 - `docs/execution-envelope.md` — EXEC-001 bounded execution contract
+- `docs/RELEASE-0.1.0-CANDIDATE.md` — candidate evidence, changes, and limitations
 
 ## Relationship to the portfolio
 
