@@ -42,6 +42,18 @@
       "schema": "../schemas/reliance-event.schema.json",
       "fixture": "../examples/reliance-event.invalid.json",
       "expected": "invalid"
+    },
+    {
+      "id": "retention-valid",
+      "schema": "../schemas/retention-record.schema.json",
+      "fixture": "../examples/retention-record.valid.json",
+      "expected": "valid"
+    },
+    {
+      "id": "retention-destruction-receipt",
+      "schema": "../schemas/retention-record.schema.json",
+      "fixture": "../examples/retention-record.invalid.json",
+      "expected": "invalid"
     }
   ],
   "hard_cases": [
@@ -149,6 +161,7 @@
       "fixture": {
         "retention_action": "destroy_raw_material",
         "durable_meaning": "decision-summary",
+        "receipt_ref": "destruction-receipt:2026-12-02:001",
         "invariant": "Destruction evidence records what was removed and what meaning remains."
       }
     }

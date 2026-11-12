@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://resp.standard.invalid/schemas/0.1.0-draft/retention-record.schema.json",
+  "title": ".resp Retention Record",
+  "description": "Retention, expiration, legal-hold, destruction, and durable-meaning evidence for a record.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "record_id",
+    "retention_class",
+    "privacy_class",
+    "created_at",
+    "review_at",
+    "expiration",
+    "legal_hold",
+    "destruction",
+    "durable_meaning"
+  ],
+  "properties": {
+    "record_id": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "retention_class": {
+      "type": "string",
+      "enum": [
+        "ephemeral",
+        "operational",
+        "decision",
+        "evidence",
+        "legal_hold"
+      ]
+    },
+    "privacy_class": {
+      "type": "string",
+      "enum": [
+        "public",
+        "internal",
+        "confidential",
+        "restricted",
+        "sensitive"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expiration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "expires_at",
+        "action"
+      ],
+      "properties": {
+        "expires_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "expire",
+            "destroy",
+            "anonymize",
+            "archive",
+            "retain_durable_meaning"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        }
+      }
+    },
+    "legal_hold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "active"
+      ],
+      "properties": {
+        "active": {
+          "type": "boolean"
+        },
+        "hold_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "reason": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "placed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "released_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "active": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "hold_ref",
+              "reason",
+              "placed_at"
+            ]
+          }
+        }
+      ]
+    },
+    "destruction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status"
+      ],
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "not_required",
+            "complete",
+            "not_possible"
+          ]
+        },
+        "destroyed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "receipt_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "scope": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 512
+          },
+          "uniqueItems": true
+        },
+        "verified_by": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "complete"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "destroyed_at",
+              "receipt_ref",
+              "scope",
+              "verified_by"
+            ],
+            "properties": {
+              "scope": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "durable_meaning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "retained",
+        "meaning_class"
+      ],
+      "properties": {
+        "retained": {
+          "type": "boolean"
+        },
+        "meaning_class": {
+          "type": "string",
+          "enum": [
+            "none",
+            "decision",
+            "commitment",
+            "outcome",
+            "correction",
+            "audit"
+          ]
+        },
+        "record_ref": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "summary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "minimum_fields": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 128
+          },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "retained": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "record_ref",
+              "summary",
+              "minimum_fields"
+            ],
+            "properties": {
+              "minimum_fields": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "legal_hold": {
+            "properties": {
+              "active": {
+                "const": true
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "destruction": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "pending",
+                  "not_possible"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

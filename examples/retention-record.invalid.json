@@ -1,0 +1,25 @@
+{
+  "record_id": "conversation:invalid:001",
+  "retention_class": "decision",
+  "privacy_class": "restricted",
+  "created_at": "2026-11-12T09:00:00Z",
+  "review_at": "2026-12-12T09:00:00Z",
+  "expiration": {
+    "expires_at": "2026-12-01T00:00:00Z",
+    "action": "destroy"
+  },
+  "legal_hold": {
+    "active": false
+  },
+  "destruction": {
+    "status": "complete",
+    "destroyed_at": "2026-12-02T09:00:00Z",
+    "scope": [
+      "raw conversation"
+    ]
+  },
+  "durable_meaning": {
+    "retained": false,
+    "meaning_class": "none"
+  }
+}
