@@ -1,0 +1,29 @@
+{
+  "spec_version": "0.1.0-draft",
+  "record_id": "claim-invalid",
+  "record_type": "inference",
+  "status": "current",
+  "subject": {
+    "kind": "work_item",
+    "ref": "RESP-002"
+  },
+  "proposition": {
+    "text": "This inference is missing its required purpose and uses an invalid epistemic state.",
+    "epistemic_state": "asserted"
+  },
+  "authority": {
+    "kind": "organization",
+    "scope": "Draft specification"
+  },
+  "temporal": {
+    "captured_at": "2026-11-12T09:00:00Z"
+  },
+  "provenance": {
+    "created_at": "2026-11-12T09:00:00Z",
+    "created_by": "test-fixture",
+    "derivation": "direct"
+  },
+  "permitted_use": [
+    "testing"
+  ]
+}

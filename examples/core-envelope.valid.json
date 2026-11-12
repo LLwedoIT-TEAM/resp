@@ -1,0 +1,45 @@
+{
+  "spec_version": "0.1.0-draft",
+  "record_id": "claim:accounting:2026-11-12:001",
+  "record_type": "assertion",
+  "status": "current",
+  "purpose": {
+    "id": "governance-prep",
+    "statement": "Support a bounded governance preparation packet."
+  },
+  "subject": {
+    "kind": "work_item",
+    "ref": "RESP-002"
+  },
+  "proposition": {
+    "text": "The core envelope defines the minimum accountability context for a .resp record.",
+    "epistemic_state": "asserted",
+    "confidence": 0.95
+  },
+  "authority": {
+    "kind": "organization",
+    "ref": "resp-spec-steward",
+    "scope": "Draft .resp specification stewardship."
+  },
+  "evidence": [
+    {
+      "id": "evidence:compact",
+      "relation": "supports",
+      "source_ref": "COMPACT.md",
+      "observed_at": "2026-11-12T09:00:00Z"
+    }
+  ],
+  "temporal": {
+    "captured_at": "2026-11-12T09:00:00Z",
+    "fresh_until": "2026-12-12T09:00:00Z"
+  },
+  "provenance": {
+    "created_at": "2026-11-12T09:00:00Z",
+    "created_by": "resp-spec-steward",
+    "derivation": "direct"
+  },
+  "permitted_use": [
+    "specification-review",
+    "governance-preparation"
+  ]
+}
