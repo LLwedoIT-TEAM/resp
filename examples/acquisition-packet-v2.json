@@ -1,0 +1,23 @@
+{
+  "packet_id": "cadence-prep:work-item-evidence",
+  "packet_version": 2,
+  "profile_id": "cadence-prep:work-item-evidence",
+  "profile_version": "0.1.0-draft",
+  "purpose": "Prepare a bounded evidence packet for a governance work item.",
+  "supersedes_packet_id": "cadence-prep:work-item-evidence@1",
+  "change_summary": [
+    "Added evidence field to the minimum scope.",
+    "Changed stale evidence action from flag to require_review."
+  ],
+  "fields": [
+    "record_id",
+    "status",
+    "owner",
+    "evidence"
+  ],
+  "freshness_max_age_seconds": 86400,
+  "stale_action": "require_review",
+  "source_refs": [
+    "cadence://work-items"
+  ]
+}

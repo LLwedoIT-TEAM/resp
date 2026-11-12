@@ -1,0 +1,36 @@
+{
+  "case_version": "0.1.0-draft",
+  "cases": [
+    {
+      "id": "overbroad-retrieval",
+      "kind": "profile",
+      "fixture": "../examples/acquisition-profile.invalid-overbroad.json",
+      "expected": "reject",
+      "reason": "Wildcard subject scope and unlimited retrieval are not bounded acquisition."
+    },
+    {
+      "id": "stale-evidence",
+      "kind": "evaluation",
+      "fixture": "../examples/acquisition-profile.valid.json",
+      "record_captured_at": "2026-11-10T09:00:00Z",
+      "evaluated_at": "2026-11-12T09:00:00Z",
+      "expected": "require_review",
+      "reason": "The record exceeds the profile freshness window."
+    },
+    {
+      "id": "no-result-search",
+      "kind": "negative-provenance",
+      "fixture": "../examples/acquisition-profile.no-result.json",
+      "expected": "valid",
+      "reason": "A bounded no-result search includes scope, timestamp, and limitations."
+    },
+    {
+      "id": "packet-v1-to-v2",
+      "kind": "revision",
+      "fixture": "../examples/acquisition-packet-v2.json",
+      "supersedes": "acquisition-packet-v1",
+      "expected": "changed",
+      "reason": "The v2 packet narrows fields and changes stale evidence handling."
+    }
+  ]
+}

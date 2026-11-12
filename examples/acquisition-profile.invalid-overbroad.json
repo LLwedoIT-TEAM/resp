@@ -1,0 +1,53 @@
+{
+  "profile_id": "unsafe:everything",
+  "version": "0.1.0-draft",
+  "purpose": "Find anything useful.",
+  "minimum_scope": {
+    "subject_kinds": [
+      "*"
+    ],
+    "fields": [
+      "anything"
+    ],
+    "max_records": 10000
+  },
+  "source_class": "public_reference",
+  "authority": {
+    "ref": "unknown",
+    "scope": "Every available source."
+  },
+  "source_maps": [
+    {
+      "source_ref": "*",
+      "source_class": "public_reference",
+      "fields": [
+        "anything"
+      ]
+    }
+  ],
+  "freshness": {
+    "max_age_seconds": 86400,
+    "stale_action": "flag"
+  },
+  "evidence_gaps": {
+    "allowed": true,
+    "disclosure_required": false,
+    "escalation": "none"
+  },
+  "negative_provenance": {
+    "searched": false,
+    "search_scope": "Every available source.",
+    "searched_at": "2026-11-12T09:00:00Z",
+    "result": "incomplete",
+    "limitations": [
+      "No bounded source search was performed."
+    ]
+  },
+  "retrieval_constraints": {
+    "allowlist": [
+      "*"
+    ],
+    "denylist": [],
+    "purpose_bound": true
+  }
+}

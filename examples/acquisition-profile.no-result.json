@@ -1,0 +1,58 @@
+{
+  "profile_id": "cadence-prep:missing-work-item",
+  "version": "0.1.0-draft",
+  "purpose": "Check whether a named work item exists in the authoritative queue.",
+  "minimum_scope": {
+    "subject_kinds": [
+      "work_item"
+    ],
+    "fields": [
+      "record_id",
+      "status"
+    ],
+    "max_records": 1
+  },
+  "source_class": "direct_authority",
+  "authority": {
+    "ref": "cadence-queue",
+    "scope": "The named work-item identifier only."
+  },
+  "source_maps": [
+    {
+      "source_ref": "cadence://work-items",
+      "source_class": "direct_authority",
+      "fields": [
+        "record_id",
+        "status"
+      ]
+    }
+  ],
+  "freshness": {
+    "max_age_seconds": 3600,
+    "stale_action": "require_review"
+  },
+  "evidence_gaps": {
+    "allowed": true,
+    "disclosure_required": true,
+    "escalation": "human_review"
+  },
+  "negative_provenance": {
+    "searched": true,
+    "search_scope": "cadence://work-items for identifier UNKNOWN-001",
+    "searched_at": "2026-11-12T09:00:00Z",
+    "result": "not_found",
+    "limitations": [
+      "Only the authoritative queue was searched.",
+      "The result does not establish that UNKNOWN-001 does not exist elsewhere."
+    ]
+  },
+  "retrieval_constraints": {
+    "allowlist": [
+      "cadence://work-items"
+    ],
+    "denylist": [
+      "raw://conversation"
+    ],
+    "purpose_bound": true
+  }
+}

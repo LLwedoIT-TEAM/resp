@@ -1,0 +1,16 @@
+{
+  "packet_id": "cadence-prep:work-item-evidence",
+  "packet_version": 1,
+  "profile_id": "cadence-prep:work-item-evidence",
+  "profile_version": "0.1.0-draft",
+  "purpose": "Prepare a bounded evidence packet for a governance work item.",
+  "fields": [
+    "record_id",
+    "status",
+    "owner"
+  ],
+  "freshness_max_age_seconds": 86400,
+  "source_refs": [
+    "cadence://work-items"
+  ]
+}
