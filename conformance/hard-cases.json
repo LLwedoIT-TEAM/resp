@@ -1,0 +1,156 @@
+{
+  "manifest_version": "0.1.0-draft",
+  "schema_cases": [
+    {
+      "id": "core-valid",
+      "schema": "../schemas/core-envelope.schema.json",
+      "fixture": "../examples/core-envelope.valid.json",
+      "expected": "valid"
+    },
+    {
+      "id": "core-invalid",
+      "schema": "../schemas/core-envelope.schema.json",
+      "fixture": "../examples/core-envelope.invalid.json",
+      "expected": "invalid"
+    },
+    {
+      "id": "acquisition-valid",
+      "schema": "../schemas/acquisition-profile.schema.json",
+      "fixture": "../examples/acquisition-profile.valid.json",
+      "expected": "valid"
+    },
+    {
+      "id": "acquisition-overbroad",
+      "schema": "../schemas/acquisition-profile.schema.json",
+      "fixture": "../examples/acquisition-profile.invalid-overbroad.json",
+      "expected": "invalid"
+    },
+    {
+      "id": "acquisition-no-result",
+      "schema": "../schemas/acquisition-profile.schema.json",
+      "fixture": "../examples/acquisition-profile.no-result.json",
+      "expected": "valid"
+    },
+    {
+      "id": "reliance-valid",
+      "schema": "../schemas/reliance-event.schema.json",
+      "fixture": "../examples/reliance-event.valid.json",
+      "expected": "valid"
+    },
+    {
+      "id": "reliance-critical-notification",
+      "schema": "../schemas/reliance-event.schema.json",
+      "fixture": "../examples/reliance-event.invalid.json",
+      "expected": "invalid"
+    }
+  ],
+  "hard_cases": [
+    {
+      "id": "inference-drift",
+      "expected": "registered",
+      "fixture": {
+        "record_type": "inference",
+        "epistemic_state": "asserted",
+        "invariant": "Inference cannot silently become assertion."
+      }
+    },
+    {
+      "id": "council-dissent",
+      "expected": "registered",
+      "fixture": {
+        "record_type": "decision",
+        "dissent": "Material dissent remains discoverable.",
+        "invariant": "Synthesis must preserve dissent and conditions."
+      }
+    },
+    {
+      "id": "changed-evidence-packet",
+      "expected": "registered",
+      "fixture": {
+        "packet_version": 2,
+        "supersedes_packet_version": 1,
+        "invariant": "Changed evidence produces a visible packet revision."
+      }
+    },
+    {
+      "id": "correction-without-erasure",
+      "expected": "registered",
+      "fixture": {
+        "disputed_record_id": "record:prior",
+        "corrected_record_id": "record:corrected",
+        "invariant": "Correction preserves the prior record and reliance history."
+      }
+    },
+    {
+      "id": "promise-commitment",
+      "expected": "registered",
+      "fixture": {
+        "record_type": "commitment",
+        "invariant": "A commitment has an attributable owner and reviewable outcome."
+      }
+    },
+    {
+      "id": "unexpected-provenance",
+      "expected": "registered",
+      "fixture": {
+        "provenance": "unexpected-source",
+        "invariant": "Unexpected provenance is surfaced, not silently trusted."
+      }
+    },
+    {
+      "id": "purpose-misuse",
+      "expected": "registered",
+      "fixture": {
+        "declared_purpose": "governance-preparation",
+        "attempted_use": "unrelated-eligibility-decision",
+        "invariant": "A record cannot be reused outside its declared purpose."
+      }
+    },
+    {
+      "id": "stale-assumption",
+      "expected": "registered",
+      "fixture": {
+        "fresh_until": "2026-11-01T00:00:00Z",
+        "evaluated_at": "2026-11-12T00:00:00Z",
+        "invariant": "Stale assumptions trigger the declared freshness action."
+      }
+    },
+    {
+      "id": "negative-provenance",
+      "expected": "registered",
+      "fixture": {
+        "result": "not_found",
+        "limitations": [
+          "Only the declared source scope was searched."
+        ],
+        "invariant": "No result is not proof of absence."
+      }
+    },
+    {
+      "id": "relied-on-claim-corrected",
+      "expected": "registered",
+      "fixture": {
+        "reliance_event_id": "reliance:001",
+        "correction_record_id": "record:corrected",
+        "invariant": "Correction returns affected reliance for review or repair."
+      }
+    },
+    {
+      "id": "execution-partial-failure",
+      "expected": "registered",
+      "fixture": {
+        "outcome": "partial_failure",
+        "invariant": "Partial execution remains distinguishable from success."
+      }
+    },
+    {
+      "id": "retention-destruction",
+      "expected": "registered",
+      "fixture": {
+        "retention_action": "destroy_raw_material",
+        "durable_meaning": "decision-summary",
+        "invariant": "Destruction evidence records what was removed and what meaning remains."
+      }
+    }
+  ]
+}
